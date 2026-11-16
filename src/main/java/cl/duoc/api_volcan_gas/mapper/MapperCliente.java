@@ -5,7 +5,7 @@ import cl.duoc.api_volcan_gas.dto.request.ClienteRequest;
 import cl.duoc.api_volcan_gas.dto.response.ClienteResponse;
 import cl.duoc.api_volcan_gas.entity.Cliente;
 import cl.duoc.api_volcan_gas.entity.Producto;
-
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -14,7 +14,16 @@ import java.time.LocalDateTime;
 @Component
 public class MapperCliente {
 
+    private final PasswordEncoder passwordEncoder;
+
+    public MapperCliente(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
+
     public Cliente toEntity(ClienteRequest request) {
+
+        String contrasenaEncriptada = passwordEncoder.encode(request.getContrasena());
+
         Cliente cliente = new Cliente();
 
         cliente.setRut(request.getRut());
@@ -22,7 +31,9 @@ public class MapperCliente {
         cliente.setApellido(request.getApellido());
         cliente.setEmail(request.getEmail());
         cliente.setTelefono(request.getTelefono());
-        cliente.setContrasena(request.getContrasena());
+
+        cliente.setContrasena(contrasenaEncriptada);
+
         cliente.setDireccion(request.getDireccion());
         cliente.setCreadoEn(LocalDateTime.now());
 
