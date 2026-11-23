@@ -15,7 +15,8 @@ public class MapperProducto {
         Producto producto = new Producto();
 
         producto.setNombre(request.getNombre());
-        producto.setPrecio(request.getPrecio());
+        producto.setPrecioRecarga(request.getPrecioRecarga());
+        producto.setPrecioNuevo(request.getPrecioNuevo());
         producto.setCapacidad(request.getCapacidad());
         producto.setDescripcion(request.getDescripcion());
         producto.setImagen(request.getImagen());
@@ -28,7 +29,8 @@ public class MapperProducto {
 
 
         response.setNombre(producto.getNombre());
-        response.setPrecio(producto.getPrecio());
+        response.setPrecioRecarga(producto.getPrecioNuevo());
+        response.setPrecioNuevo(producto.getPrecioRecarga());
         response.setCapacidad(producto.getCapacidad());
         response.setDescripcion(producto.getDescripcion());
         response.setImagen(producto.getImagen());

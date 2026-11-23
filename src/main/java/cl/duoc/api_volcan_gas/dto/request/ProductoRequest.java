@@ -19,9 +19,13 @@ public class ProductoRequest {
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
 
-    @NotNull(message = "El precio es obligatorio")
+    @NotNull(message = "El precio de recarga es obligatorio")
     @Positive(message = "El precio debe ser mayor a 0")
-    private BigDecimal precio;
+    private  BigDecimal  precioRecarga;
+
+    @NotNull(message = "El precio de 'nuevo' es obligatorio")
+    @Positive(message = "El precio debe ser mayor de 0")
+    private BigDecimal precioNuevo;
 
     @NotNull(message = "La capacidad es obligatoria")
     @Positive(message = "La capacidad debe ser mayor a 0")

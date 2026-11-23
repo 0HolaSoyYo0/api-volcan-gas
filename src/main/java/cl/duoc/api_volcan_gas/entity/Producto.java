@@ -21,7 +21,13 @@ public class Producto {
     private Long id;
 
     private String nombre;
-    private BigDecimal precio;
+
+    @Column(name = "precio_recarga")
+    private BigDecimal precioRecarga;
+
+    @Column(name = "precio_nuevo")
+    private BigDecimal precioNuevo;
+
     private Integer capacidad;
     private String descripcion;
     private String imagen;

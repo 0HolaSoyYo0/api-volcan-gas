@@ -61,7 +61,8 @@ public class ProductoService {
         Producto productoExistente = resultado.get();
 
         productoExistente.setNombre(producto.getNombre());
-        productoExistente.setPrecio(producto.getPrecio());
+        productoExistente.setPrecioRecarga(producto.getPrecioRecarga());
+        productoExistente.setPrecioNuevo(producto.getPrecioNuevo());
         productoExistente.setCapacidad(producto.getCapacidad());
         productoExistente.setDescripcion(producto.getDescripcion());
         productoExistente.setImagen(producto.getImagen());
