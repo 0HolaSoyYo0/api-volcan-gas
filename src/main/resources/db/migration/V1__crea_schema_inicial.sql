@@ -1,46 +1,33 @@
--- =============================================
--- PRODUCTO
--- =============================================
-
-CREATE TABLE IF NOT EXISTS productos (
+-- Esquema inicial. Los identificadores de cliente/producto en ventas y
+-- comuna/rol en clientes son datos escalares; no se crean claves foráneas.
+CREATE TABLE productos (
     producto_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(150) NOT NULL,
     precio DECIMAL(10,2) NOT NULL,
     capacidad INT UNSIGNED NOT NULL,
     descripcion TEXT NOT NULL,
     imagen VARCHAR(255) NULL,
-
     PRIMARY KEY (producto_id)
-) ENGINE = InnoDB;
+) ENGINE=InnoDB;
 
--- =============================================
--- CLIENTE
--- =============================================
-
-CREATE TABLE IF NOT EXISTS clientes (
+CREATE TABLE clientes (
     cliente_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    rut VARCHAR(12) NOT NULL,
-    nombre VARCHAR(100) NOT NULL,
-    apellido VARCHAR(100) NOT NULL,
+    rut VARCHAR(10) NOT NULL,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
     email VARCHAR(255) NOT NULL,
-    telefono VARCHAR(20) NOT NULL,
-    contrasena VARCHAR(255) NOT NULL
-        COMMENT 'Almacenar únicamente el hash de la contraseña',
+    telefono VARCHAR(15) NOT NULL,
+    contrasena VARCHAR(255) NOT NULL,
     direccion VARCHAR(255) NOT NULL,
     creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     comuna_id INT UNSIGNED NOT NULL,
     rol_id TINYINT UNSIGNED NOT NULL,
-
     PRIMARY KEY (cliente_id),
     UNIQUE KEY uk_cliente_rut (rut),
     UNIQUE KEY uk_cliente_email (email)
-) ENGINE = InnoDB;
+) ENGINE=InnoDB;
 
--- =============================================
--- VENTA
--- =============================================
-
-CREATE TABLE IF NOT EXISTS ventas (
+CREATE TABLE ventas (
     venta_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     cliente_id BIGINT UNSIGNED NOT NULL,
     producto_id BIGINT UNSIGNED NOT NULL,
@@ -51,6 +38,5 @@ CREATE TABLE IF NOT EXISTS ventas (
     fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     tipo_pago VARCHAR(50) NULL,
     fecha_pago TIMESTAMP NULL,
-
     PRIMARY KEY (venta_id)
-) ENGINE = InnoDB;
+) ENGINE=InnoDB;
