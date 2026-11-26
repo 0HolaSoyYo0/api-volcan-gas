@@ -31,5 +31,6 @@ public class Producto {
     private Integer capacidad;
     private String descripcion;
     private String imagen;
+    private Integer estado;
     
 }
