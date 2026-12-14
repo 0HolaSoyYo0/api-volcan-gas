@@ -25,6 +25,7 @@ public class MapperVenta {
     public VentaResponse toResponse(Venta venta) {
         VentaResponse response = new VentaResponse();
 
+        response.setId(venta.getId());
         response.setCantidad(venta.getCantidad());
         response.setPrecio(venta.getPrecio());
         response.setSubtotal(venta.getSubtotal());
@@ -35,5 +36,4 @@ public class MapperVenta {
 
         return response;
     }
-
 }

@@ -13,10 +13,12 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class ProductoResponse {
 
+    private Long id;
     private String nombre;
     private BigDecimal precioRecarga;
     private BigDecimal precioNuevo;
     private Integer capacidad;
     private String descripcion;
     private String imagen;
+    private Integer estado;
 }

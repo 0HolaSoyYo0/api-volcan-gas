@@ -12,5 +12,5 @@ spring:
 
   app:
     jwt:
-      secret: ${JWT_SECRET}
+      secret: ${JWT_SECRET:NDA0RTYzNTI2NjU1NkE1ODZFMzI3MjM1NzUzODc4MkY0MTNGNDQyODQ3MkI0QjYyNTA2NDUzNjc1NjZCNTlWMA==}
       expiration-ms: ${JWT_EXPIRATION_MS:3600000}

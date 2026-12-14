@@ -1,12 +1,10 @@
 package cl.duoc.api_volcan_gas.entity;
 
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-
 
 @Entity
 @Getter
@@ -36,4 +34,7 @@ public class Cliente {
 
     @Column(name = "rol_id")
     private Long rolId;
+
+    @Column(name = "rol", nullable = false, length = 20)
+    private String rol = "USER";
 }

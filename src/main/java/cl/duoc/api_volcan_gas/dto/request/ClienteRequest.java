@@ -2,7 +2,6 @@ package cl.duoc.api_volcan_gas.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -36,9 +35,9 @@ public class ClienteRequest {
     @NotBlank(message = "La dirección es obligatoria")
     private String direccion;
 
-    @NotNull(message = "La comuna es obligatoria")
     private Long comunaId;
 
-    @NotNull(message = "El rol es obligatorio")
     private Long rolId;
+
+    private String rol;
 }
